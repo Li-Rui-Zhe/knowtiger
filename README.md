@@ -9,7 +9,7 @@
     <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3069D9"></a>
   </p>
   <p><a href="#快速开始">快速开始</a> · <a href="#有哪些功能">有哪些功能</a> · <a href="#目录结构">目录结构</a></p>
-  <a href="https://knowtiger.pages.dev/"><img src="docs/assets/live-demo.gif" width="330" alt="刷知虎上线实录：手机端翻阅作者连载、收藏到书架、打开正文"></a>
+  <a href="https://knowtiger.pages.dev/"><img src="docs/assets/live-demo-wide.gif" width="760" alt="刷知虎上线实录：桌面端翻阅作者连载、收藏到书架、打开正文"></a>
 </div>
 
 ## 快速开始
