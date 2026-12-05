@@ -10,13 +10,13 @@
     <img alt="Node.js 24+" src="https://img.shields.io/badge/Node.js-24%2B-3C873A">
     <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3069D9"></a>
   </p>
-  <p><a href="#产品体验">产品体验</a> · <a href="#技术实现">技术实现</a> · <a href="#静态数据结构">静态数据结构</a> · <a href="#本地开发">本地开发</a></p>
+  <p><a href="#产品体验">产品体验</a> · <a href="#技术实现">技术实现</a> · <a href="#后端与样例">后端与样例</a> · <a href="#本地开发">本地开发</a></p>
   <a href="https://knowtiger.liruizhe.cc/"><img src="docs/assets/live-demo-color.gif" width="760" alt="刷知虎上线实录：桌面端翻阅作者连载、收藏到书架、打开正文"></a>
   <p><sub>线上桌面实录，录制时提亮了封面。</sub></p>
 </div>
 
 > [!NOTE]
-> 这个仓库提供纯静态前端和原创演示素材。克隆后即可体验翻篇、收藏、连载和猜题。文中标为「线上」的内容更新与 AI 出题属于线上产品能力。
+> 这个仓库提供可独立运行的静态前端和可选后端。前端内置原创素材，后端样例使用模拟的知乎搜索响应与模型输出。两种体验都可在本机直接运行。
 
 ## 产品体验
 
@@ -31,7 +31,7 @@
 
 线上从推荐里挑有具体情境和转折的故事，用模型生成情境、题干、三个选项和一段用于揭晓的引文。引文需要逐字出现在来源摘要中，题面要保留悬念，题意与引文的对应关系再经复审。证据不足或复审未通过的题目不会发布。读者选完后看到的是答主原话，原文入口保留署名和出处。
 
-公开版含一题现成示例，方便直接检查题面、选项、揭晓和续读。前端会验证题目是否对应作品、选项数量是否正确、引文是否符合发布要求。猜题进度按期次和作品记录。推荐和题目为同一期且提供候选时，题卡可进入第 2、4、6 位，普通卡片的相对顺序保持稳定。[题目校验](src/lib/static-edition.ts) · [题卡排布](src/lib/recommendation-quizzes.ts) · [揭晓交互](src/components/quiz-inline.tsx)
+静态前端内置一题样例，方便直接检查题面、选项、揭晓和续读。前端会验证题目是否对应作品、选项数量是否正确、引文是否符合发布要求。猜题进度按期次和作品记录。推荐和题目为同一期且提供候选时，题卡可进入第 2、4、6 位，普通卡片的相对顺序保持稳定。[题目校验](src/lib/static-edition.ts) · [题卡排布](src/lib/recommendation-quizzes.ts) · [揭晓交互](src/components/quiz-inline.tsx)
 
 ## 技术实现
 
@@ -76,6 +76,46 @@ flowchart LR
 
 示例清单把十篇推荐放在首批，后续页指针为空。分页、压缩索引和旧索引回退可在自动测试中查看。[数据校验与压缩](src/lib/static-edition.ts) · [分页和归档测试](tests/feed-presentation.test.ts)
 
+## 后端与样例
+
+```mermaid
+flowchart LR
+    A["知乎搜索 / MCP 热榜"] --> B["校验来源，按作品归并"]
+    B --> C["SQLite 候选与已发布版本"]
+    C --> D["推荐选题与日刊发布"]
+    D --> E["生成题目，核对引文，复审题意"]
+    D --> F["生成清单与分片 JSON"]
+    E --> F
+```
+
+| 模块 | 做了什么 |
+| --- | --- |
+| **采集与选题** | HTTP 搜索和 MCP 热榜使用不同适配器。搜索前核对额度，同题回答合并，同一组查询的新增量会影响之后的选题计划。日刊给近期内容留出位置，其他位置按赞同数分层补齐。 [搜索批次](scripts/search-discovery.ts) · [日刊选题](scripts/recommendation-shortlist.ts) |
+| **题目生成** | 按结构读入模型输出，校验情境和揭晓引文在摘要中的位置，检查题面是否泄露答案，再复审题意。题目保留出题时的作品快照，以便之后的揭晓仍然对应当初的引文。 [生成与校验](src/lib/ai-quiz.ts) · [题目版本](src/lib/quiz-edition.ts) |
+| **版本与导出** | SQLite 中分开保存候选、待发版本和已发布版本。发布时在事务内切换当前版本，导出时先写分片，再原子替换 `latest.json`。相同的分片可以复用原文件名。 [版本管理](src/lib/reading-editions.ts) · [静态导出](scripts/publish-static.ts) |
+| **本地 API** | Next.js Route Handlers 提供选集、正文、日报和知乎查询入口。静态前端仍可独立部署。 [接口源码](src/app/api/) |
+
+### 跑通后端样例
+
+```bash
+npm run backend:demo
+```
+
+样例会将同一个模拟问题的两条回答归并为一篇推荐，用模拟模型输出跑过实际的出题校验，再导出推荐和题目 JSON。每次运行创建独立的 SQLite 和导出目录，终端会打印 `.cache/backend-demo-*/data/latest.json` 的实际位置。样例无需访问外部接口。线上真实文章的出处示例见[刷知虎作者的知乎专栏原文](https://zhuanlan.zhihu.com/p/2112171921282487870)。
+
+也可以运行本地 API，直接查看预置热榜响应。
+
+```bash
+npm run dev:backend
+```
+
+```bash
+curl 'http://127.0.0.1:3001/api/collection?index=opening'
+curl -H 'Content-Type: application/json' --data '{"kind":"hot"}' http://127.0.0.1:3001/api/zhihu
+```
+
+实时采集或模型调用需要自己从相应平台取得访问凭据，在本机运行环境中提供。导出默认写入 `.cache/`，其中连载导出位于 `.cache/creator-export/`。输出文件、SQLite 和本地凭据文件均由 Git 忽略。
+
 ## 本地开发
 
 使用 **Node.js 24+**。
@@ -91,6 +131,7 @@ npm run dev
 npm run typecheck
 npm test
 npm run build
+npm run build:backend
 ```
 
 测试覆盖同题去重、题卡插位、题目撤回、分页校验、旧索引回退和分享地址。
@@ -103,7 +144,8 @@ npm run build
 | [`static-site/app/`](static-site/app/) | 页面入口、频道与快照加载 |
 | [`src/components/`](src/components/) | 图文流、推荐会话、书架、全文和答题 |
 | [`src/data/`](src/data/) | 内容模型、连载索引和演示素材 |
-| [`src/lib/`](src/lib/) | 阅读排序、分页格式、题卡排布和分享 |
+| [`src/lib/`](src/lib/) | 阅读排序、分页格式、SQLite、题目校验和版本管理 |
+| [`scripts/`](scripts/) | 采集、定时任务、本地演示和静态导出 |
 | [`tests/`](tests/) | 数据与交互逻辑测试 |
 
 </details>

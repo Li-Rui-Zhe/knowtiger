@@ -7,20 +7,34 @@
     "dev": "next dev static-site --hostname 127.0.0.1",
     "build": "next build static-site",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "dev:backend": "next dev --hostname 127.0.0.1 --port 3001",
+    "build:backend": "next build",
+    "backend:demo": "tsx scripts/demo-backend.ts",
+    "backend:export": "tsx scripts/publish-static.ts",
+    "backend:worker": "tsx scripts/reading-worker.ts",
+    "backend:admin": "tsx scripts/reading-admin.ts",
+    "backend:hot": "tsx scripts/zhihu-mcp.ts --refresh",
+    "backend:quiz": "tsx scripts/build-quiz.ts",
+    "backend:creator:import": "tsx scripts/import-creations.ts",
+    "backend:creator:export": "tsx scripts/export-series.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
     "next": "^16.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@next/env": "^16.4.6",
+    "node-html-parser": "^7.1.0",
+    "zod": "^4.0.0",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "typescript": "^5.9.0",
-    "tsx": "^4.23.15"
+    "typescript": "^5.9.0"
   },
   "engines": {
     "node": ">=24.0.0"

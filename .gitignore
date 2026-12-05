@@ -9,10 +9,11 @@ static-site/.next/
 static-site/out/
 static-site/pages-out/
 static-site/preview-out/
+/next-env.d.ts
 static-site/next-env.d.ts
 *.tsbuildinfo
 
-# 本地密钥与凭证（示例文件除外）
+# 本地密钥与凭证
 .env*
 *.pem
 *.key
