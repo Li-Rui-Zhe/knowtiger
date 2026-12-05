@@ -9,7 +9,7 @@
     <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3069D9"></a>
   </p>
   <p><a href="#快速开始">快速开始</a> · <a href="#有哪些功能">有哪些功能</a> · <a href="#目录结构">目录结构</a></p>
-  <img src="docs/assets/demo.gif" width="330" alt="刷知虎演示，在移动端翻阅推荐、收藏到书架、打开连载正文并揭晓猜后续">
+  <a href="https://knowtiger.pages.dev/"><img src="docs/assets/demo.gif" width="330" alt="刷知虎上线实录：手机端翻阅作者连载、收藏到书架、打开正文"></a>
 </div>
 
 ## 快速开始
@@ -40,7 +40,7 @@ npm run build
 | 作者连载 | 打开「站内阅读全文」，读完后关掉回到原篇 |
 | 猜后续 | 选一个猜测，再揭开后续和原文片段 |
 
-书架、已读和猜题进度保存在当前浏览器。故事、作者署名、榜单和插画均为原创演示素材。
+书架、已读和猜题进度保存在当前浏览器。仓库内置的故事、作者署名、榜单和插画均为原创演示素材。上方 GIF 录自线上站点。
 
 ## 目录结构
 
