@@ -1,0 +1,58 @@
+{
+  "101": {
+    "topic": "科学与想象",
+    "issueDate": "20250115",
+    "photoCredit": "刷知虎演示插画",
+    "photoUrl": "https://example.org/",
+    "dailyPopularity": 1000,
+    "excerpt": "手机的自动曝光让水色每天都不同。叶舟给画面留下一块醒目的石头，用它判断水位。"
+  },
+  "102": {
+    "topic": "竞技体育",
+    "issueDate": "20250115",
+    "photoCredit": "刷知虎演示插画",
+    "photoUrl": "https://example.org/",
+    "dailyPopularity": 1000,
+    "excerpt": "他们把末段路线绕向末班车站，又在路线上标出三个能提前退出的地点。"
+  },
+  "103": {
+    "topic": "科学与想象",
+    "issueDate": "20250115",
+    "photoCredit": "刷知虎演示插画",
+    "photoUrl": "https://example.org/",
+    "dailyPopularity": 1000,
+    "excerpt": "录音师在开机前留了一分钟给大家闭眼听。一轮下来，他们终于听出杂音来自门外的小冰箱。"
+  },
+  "104": {
+    "topic": "文学",
+    "issueDate": "20250115",
+    "photoCredit": "刷知虎演示插画",
+    "photoUrl": "https://example.org/",
+    "dailyPopularity": 1000,
+    "excerpt": "大家沿着便签的空白补上当天的天气。半个月后，那张纸成了街区的一小段共同日记。"
+  },
+  "105": {
+    "topic": "人文建筑",
+    "issueDate": "20250115",
+    "photoCredit": "刷知虎演示插画",
+    "photoUrl": "https://example.org/",
+    "dailyPopularity": 1000,
+    "excerpt": "雨天的水原本直冲院门。工匠用浅沟让它绕过门槛，再流进院外的花坛。"
+  },
+  "106": {
+    "topic": "人文建筑",
+    "issueDate": "20250115",
+    "photoCredit": "刷知虎演示插画",
+    "photoUrl": "https://example.org/",
+    "dailyPopularity": 1000,
+    "excerpt": "长绳中途下垂，衣物碰到扶手。改成几段后，每个人都能触到绳头，风也有地方通过。"
+  },
+  "107": {
+    "topic": "行医手记",
+    "issueDate": "20250115",
+    "photoCredit": "刷知虎演示插画",
+    "photoUrl": "https://example.org/",
+    "dailyPopularity": 1000,
+    "excerpt": "坐在轮椅上的访客很难看清吊牌。导诊台于是添了一组视线更低的指示牌。"
+  }
+}

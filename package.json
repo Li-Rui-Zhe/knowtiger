@@ -1,0 +1,28 @@
+{
+  "name": "shuazhihu-open-source",
+  "version": "0.10.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev static-site --hostname 127.0.0.1",
+    "build": "next build static-site",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.0",
+    "tsx": "^4.23.15"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
