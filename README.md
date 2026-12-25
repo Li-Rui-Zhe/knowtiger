@@ -150,6 +150,10 @@ npm run build:backend
 
 </details>
 
+## 自动检查与安全反馈
+
+向 main 推送或提交拉取请求时，[CI](.github/workflows/ci.yml) 会使用 Node.js 24 依次执行测试、类型检查、静态站点构建和后端构建。安全问题请按[私密反馈说明](SECURITY.md)提交。
+
 ## 许可证
 
 公开仓库中的代码和随附示例采用 [MIT 许可证](LICENSE)。第三方 npm 依赖适用各自的许可证。线上作品按卡片标注保留作者署名与原文链接。
